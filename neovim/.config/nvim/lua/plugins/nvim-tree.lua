@@ -28,4 +28,10 @@ require("nvim-tree").setup({
   git = {
     enable = true,
   },
+  actions = {
+    open_file = {
+      -- Close the tree after choosing a file. The plugin files stay as they are.
+      quit_on_open = true,
+    },
+  },
 })

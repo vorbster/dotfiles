@@ -59,6 +59,9 @@ vim.pack.add({
   "https://github.com/mason-org/mason-lspconfig.nvim",
   "https://github.com/sindrets/diffview.nvim",
   "https://github.com/nvim-treesitter/nvim-treesitter",
+  -- main matches nvim-treesitter. The default branch is the frozen master.
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
+  "https://github.com/folke/ts-comments.nvim",
   "https://github.com/folke/tokyonight.nvim",
   "https://github.com/nvim-telescope/telescope.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
@@ -83,6 +86,8 @@ require("plugins.avante")
 require("plugins.lsp")
 require("plugins.diffview")
 require("plugins.treesitter")
+require("plugins.ts-comments")
+require("plugins.textobjects")
 require("plugins.telescope")
 require("plugins.gitsigns")
 require("plugins.lualine")
