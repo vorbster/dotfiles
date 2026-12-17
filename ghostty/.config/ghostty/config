@@ -3,9 +3,9 @@ theme = dracula
 
 macos-icon = glass
 
-font-family = SFMono Nerd Font
+font-family = JetBrainsMono Nerd Font
+font-size = 14
 font-thicken = true
-font-size = 18
 
 mouse-hide-while-typing = true
 
