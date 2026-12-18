@@ -74,10 +74,9 @@ vim.pack.add({
   "https://github.com/christoomey/vim-tmux-navigator",
 }, { confirm = false, load = true })
 
--- Neovim 0.13 rejects the unit separator vim-tpipeline uses as fillchar.
--- This has to be a single byte: the plugin matches it with a Lua pattern.
--- Set after the plugin loads, because initialize() overwrites the value.
-vim.g.tpipeline_fillchar = "~"
+-- Leave g:tpipeline_fillchar at the plugin default (U+0378). Neovim 0.13
+-- rejects the old ASCII unit separator, and "~" is a Vim pattern atom, so
+-- vim.fn.split() raises E33 on VimEnter.
 
 require("plugins.tokyonight")
 require("plugins.which-key")

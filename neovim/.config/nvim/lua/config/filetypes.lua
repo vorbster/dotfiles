@@ -3,6 +3,10 @@
 --
 -- vim.filetype.add anchors each pattern with ^ and $, so these patterns must
 -- not include those anchors themselves.
+--
+-- A directory named inventory/ is not enough. This infra tree keeps plain YAML
+-- there. Ansible projects look like ~/baseconfig: roles/<name>/tasks, or they
+-- carry ansible.cfg / .ansible-lint.
 
 local ansible_dirs = {
   "/group_vars/",
@@ -223,20 +227,62 @@ local function looks_like_ansible(lines)
   return false
 end
 
+--- Role collections such as ~/baseconfig often have no ansible.cfg.
+--- A bare roles/ directory is not a project. Plain YAML often lives there.
+---@param path string
+---@return boolean
+local function in_ansible_project(path)
+  local dir = vim.fs.dirname(path)
+  if vim.fs.root(dir, { "ansible.cfg", ".ansible-lint" }) then
+    return true
+  end
+  for _ = 1, 12 do
+    local roles = dir .. "/roles"
+    local roles_stat = vim.uv.fs_stat(roles)
+    if roles_stat and roles_stat.type == "directory" then
+      local handle = vim.uv.fs_scandir(roles)
+      if handle then
+        while true do
+          local name, typ = vim.uv.fs_scandir_next(handle)
+          if not name then
+            break
+          end
+          if typ == "directory" then
+            local tasks = vim.uv.fs_stat(roles .. "/" .. name .. "/tasks")
+            if tasks and tasks.type == "directory" then
+              return true
+            end
+          end
+        end
+      end
+    end
+    local parent = vim.fs.dirname(dir)
+    if parent == dir then
+      break
+    end
+    dir = parent
+  end
+  return false
+end
+
 ---@param path string
 ---@return boolean
 local function strong_ansible_path(path)
   local normalized = path:gsub("\\", "/")
-  for _, dir in ipairs(ansible_dirs) do
-    if normalized:find(dir, 1, true) then
-      return true
-    end
-  end
+  -- Role files stay Ansible even when the repo has no ansible.cfg.
   for _, part in ipairs(role_parts) do
     if normalized:find("/roles/[^/]+/" .. part .. "/") then
       return true
     end
     if normalized:find("/" .. part .. "/main%.yml$") or normalized:find("/" .. part .. "/main%.yaml$") then
+      return true
+    end
+  end
+  if not in_ansible_project(normalized) then
+    return false
+  end
+  for _, dir in ipairs(ansible_dirs) do
+    if normalized:find(dir, 1, true) then
       return true
     end
   end
