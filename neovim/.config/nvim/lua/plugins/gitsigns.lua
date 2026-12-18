@@ -1,4 +1,6 @@
--- Git markers use the sign column. Diagnostic signs stay off.
+-- One sign column for git markers. Diagnostic signs stay off.
+vim.opt.signcolumn = "yes:1"
+
 require("gitsigns").setup({
   on_attach = function(bufnr)
     local gitsigns = require("gitsigns")

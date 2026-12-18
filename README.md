@@ -2,5 +2,5 @@ Dotfiles:
 
 - Neovim
 - Tmux
-- Zsh
-- Alacritty
+- bash
+- ghostty

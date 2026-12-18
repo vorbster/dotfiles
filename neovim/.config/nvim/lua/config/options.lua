@@ -2,8 +2,10 @@
 vim.opt.termguicolors = true
 
 -- Current line shows its real number. Every other line shows the distance.
+-- Only as many columns as the digits need. The default keeps four.
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.numberwidth = 1
 
 -- Avante sidebars collapse cleanly only with one global statusline.
 vim.opt.laststatus = 3
