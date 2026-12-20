@@ -7,5 +7,6 @@ wk.add({
   { "<leader>a", group = "AI" },
   { "<leader>f", group = "Find" },
   { "<leader>g", group = "Git" },
+  { "<leader>d", group = "Debug" },
   { "<leader>l", group = "LSP" },
 })

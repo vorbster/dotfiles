@@ -57,6 +57,11 @@ vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/mason-org/mason.nvim",
   "https://github.com/mason-org/mason-lspconfig.nvim",
+  "https://github.com/mfussenegger/nvim-dap",
+  "https://github.com/nvim-neotest/nvim-nio",
+  "https://github.com/rcarriga/nvim-dap-ui",
+  "https://github.com/theHamsta/nvim-dap-virtual-text",
+  "https://github.com/jay-babu/mason-nvim-dap.nvim",
   "https://github.com/sindrets/diffview.nvim",
   "https://github.com/nvim-treesitter/nvim-treesitter",
   -- main matches nvim-treesitter. The default branch is the frozen master.
@@ -83,6 +88,7 @@ require("plugins.which-key")
 require("plugins.nvim-tree")
 require("plugins.avante")
 require("plugins.lsp")
+require("plugins.dap")
 require("plugins.diffview")
 require("plugins.treesitter")
 require("plugins.ts-comments")
