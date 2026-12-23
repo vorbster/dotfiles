@@ -60,7 +60,7 @@ vim.pack.add({
   -- main matches nvim-treesitter. The default branch is the frozen master.
   { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
   "https://github.com/folke/ts-comments.nvim",
-  "https://github.com/folke/tokyonight.nvim",
+  "https://github.com/Mofiqul/adwaita.nvim",
   "https://github.com/nvim-telescope/telescope.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/kdheepak/lazygit.nvim",
@@ -71,7 +71,7 @@ vim.pack.add({
   "https://github.com/christoomey/vim-tmux-navigator",
 }, { confirm = false, load = true })
 
-require("plugins.tokyonight")
+require("plugins.adwaita")
 require("plugins.which-key")
 require("plugins.nvim-tree")
 require("plugins.avante")
