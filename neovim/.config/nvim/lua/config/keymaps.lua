@@ -159,8 +159,8 @@ vim.keymap.set("n", "<C-\\>", "<cmd>TmuxNavigatePrevious<cr>", { desc = "Go to t
 -- Space g g opens Lazygit for the current project in a floating window.
 vim.keymap.set("n", "<leader>gg", "<cmd>LazyGit<cr>", { desc = "Lazygit", silent = true })
 
--- Space f f lists files under the working directory. Space f g searches
--- their contents. fd and rg walk every nested directory.
+-- Space f f lists files under the working directory, including hidden
+-- ones. Space f g searches their contents. Ignored files stay out.
 vim.keymap.set("n", "<leader>ff", function()
   require("telescope.builtin").find_files()
 end, { desc = "Find files", silent = true })

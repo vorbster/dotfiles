@@ -1,5 +1,5 @@
--- fd and rg both walk every nested directory. Telescope uses them for
--- Space f f and Space f g, and both skip ignored files.
+-- Space f f and Space f g walk the whole tree, including hidden files such
+-- as .config. Gitignored files stay out, and so does the .git directory.
 require("telescope").setup({
   defaults = {
     borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
@@ -8,5 +8,13 @@ require("telescope").setup({
     },
     path_display = { "smart" },
     sorting_strategy = "ascending",
+  },
+  pickers = {
+    find_files = {
+      find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/**", "--color", "never" },
+    },
+    live_grep = {
+      additional_args = { "--hidden", "--glob", "!**/.git/**" },
+    },
   },
 })
