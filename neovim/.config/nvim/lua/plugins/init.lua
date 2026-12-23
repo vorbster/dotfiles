@@ -35,13 +35,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 -- <cmd>, so the command box stays closed.
 vim.g.tmux_navigator_no_mappings = 1
 
--- Inside tmux, vim-tpipeline copies lualine into the tmux bar and hides the
--- one in Neovim. It reads these before it loads. Outside tmux it does nothing.
--- clearstl drops the per-window line lualine would otherwise keep.
--- restore puts the tmux session and host text back when Neovim leaves.
-vim.g.tpipeline_clearstl = 1
-vim.g.tpipeline_restore = 1
-
 -- Built-in plugin manager. load must be true here: during init.lua the
 -- default is false, which skips plugin/ scripts (same as :packadd!).
 vim.pack.add({
@@ -72,16 +65,11 @@ vim.pack.add({
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/kdheepak/lazygit.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
-  "https://github.com/vimpostor/vim-tpipeline",
   "https://github.com/nvim-mini/mini.nvim",
   "https://github.com/folke/noice.nvim",
   -- Ctrl-h/j/k/l move between Neovim windows and tmux panes.
   "https://github.com/christoomey/vim-tmux-navigator",
 }, { confirm = false, load = true })
-
--- Leave g:tpipeline_fillchar at the plugin default (U+0378). Neovim 0.13
--- rejects the old ASCII unit separator, and "~" is a Vim pattern atom, so
--- vim.fn.split() raises E33 on VimEnter.
 
 require("plugins.tokyonight")
 require("plugins.which-key")

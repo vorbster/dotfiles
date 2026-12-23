@@ -180,3 +180,6 @@ vim.keymap.set({ "n", "v" }, "<leader>aa", "<Plug>(AvanteChat)", {
   desc = "avante: chat",
   silent = true,
 })
+
+-- Space r saves the file and runs it in a bottom terminal.
+vim.keymap.set("n", "<leader>r", require("config.run"), { desc = "Run file", silent = true })
