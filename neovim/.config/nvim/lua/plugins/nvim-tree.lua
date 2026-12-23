@@ -1,3 +1,8 @@
+-- A file with no type uses this icon. The builtin color is a gray that
+-- disappears on Adwaita. Known types keep their own colors.
+require("nvim-web-devicons").setup({ color_icons = true })
+require("nvim-web-devicons").set_default_icon("", "#62a0ea", "75")
+
 require("nvim-tree").setup({
   on_attach = function(bufnr)
     local api = require("nvim-tree.api")
